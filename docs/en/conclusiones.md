@@ -1,65 +1,73 @@
 # Conclusions and Best Practices
 
-Mastering Git eliminates the risk of losing information and replaces inefficient practices (such as saving copies called `final_project_v2.zip`) with a traceable, clean and reversible history.
+With Git, folders full of copies like `final_assignment_v2_GOOD.docx` are a thing of the past. You have a single folder with the whole history, you can go back whenever you want and you can work as a team without losing anything.
 
 ## Main proven advantages
 
-* :material-history: **Full traceability:** every modified line is linked to an author, a date and a descriptive message.
-* :material-account-group: **Asynchronous collaboration:** several team members can work in parallel on the same project from different computers.
-* :material-source-branch: **Safe development:** branches let you try new ideas without putting the stable version at risk.
-* :material-backup-restore: **Error recovery:** any earlier version can be restored in seconds.
-* :material-rocket-launch: **Continuous deployment:** direct integration with platforms such as **GitHub Pages** to publish web documentation in seconds.
+* :material-history: **You know what happened at every moment:** every change is recorded with its author, date and a note explaining it.
+* :material-account-group: **Teamwork without the mess:** everyone works on their own computer and then the changes are combined.
+* :material-source-branch: **You can try things without fear:** branches let you experiment without breaking what already works.
+* :material-backup-restore: **Mistakes can be fixed:** you can go back to any earlier version in seconds.
+* :material-rocket-launch: **Publishing is easy:** with GitHub Pages you can put your project online for free, like this website.
 
-## Business benefits
+## Benefits for companies
 
-| Aspect | Without version control | With Git |
+Git isn't just for programmers. In a company it makes a real difference:
+
+| Situation | Without Git | With Git |
 | :--- | :--- | :--- |
-| **Backups** | Manual and disorganized | Automatic with every commit and on the remote |
-| **Teamwork** | Files sent by email or USB | Shared, synchronized repository |
-| **Production errors** | Hard to know what changed | The exact commit is located and reverted |
-| **Auditing** | No record of changes | Full history with author and date |
-| **Cost** | — | Free and open source |
+| **Backups** | You have to remember to make them by hand | Every commit is a copy, and it's also on GitHub |
+| **Teamwork** | Sending files by email or USB | Everyone works on the same shared project |
+| **Something stops working** | Nobody knows what was changed | You find the exact change and undo it |
+| **Knowing who did what** | Impossible | Every change has an author and a date |
+| **Price** | — | Free |
 
 ## Recommended best practices
 
-* **Atomic commits:** make small, frequent commits that group related changes together.
-* **Descriptive messages:** use clear prefixes instead of generic messages such as *"changes"*.
-* **Use `.gitignore`:** always exclude temporary folders, virtual environments (`venv/`) and private credentials before pushing code.
-* **One branch per feature:** don't work directly on `main`.
-* **Sync often:** run `git pull` before you start and before every `git push`.
+These habits will save you a lot of trouble:
+
+* **Make small, frequent commits:** it's better to save each step separately than everything at once at the end of the day.
+* **Write clear messages:** they should explain what you did. Avoid messages like *"changes"* or *"stuff"*.
+* **Use `.gitignore`:** so you never upload passwords or junk files.
+* **One branch per task:** don't work directly on `main`; that way the good version is always safe.
+* **Sync often:** run `git pull` when you start and before every `git push`.
 
 ### Commit message convention
 
-| Prefix | Use | Example |
+Many teams start the message with a word that shows **what kind of change** it is. That way a quick look at the history tells you everything:
+
+| Word | When to use it | Example |
 | :--- | :--- | :--- |
-| `feat:` | New feature | `feat: add login screen` |
-| `fix:` | Bug fix | `fix: fix broken link in the menu` |
-| `docs:` | Documentation changes | `docs: complete installation section` |
-| `style:` | Formatting, no logic change | `style: adjust YAML indentation` |
-| `refactor:` | Restructure code without changing its behavior | `refactor: split validation functions` |
+| `feat:` | You add something new | `feat: add login screen` |
+| `fix:` | You fix a bug | `fix: fix broken link in the menu` |
+| `docs:` | You change the documentation | `docs: complete installation section` |
+| `style:` | You change the look or formatting, not what it does | `style: adjust YAML indentation` |
+| `refactor:` | You reorganise the code without changing what it does | `refactor: split validation functions` |
 | `chore:` | Maintenance tasks | `chore: update .gitignore` |
 
-## Essential command cheat sheet
+## Essential commands cheat sheet
 
-| Command | Description |
+The commands you'll use most, in a single table:
+
+| Command | What it's for |
 | :--- | :--- |
-| `git init` | Create a new repository in the current folder. |
-| `git clone <url>` | Download a full copy of a remote repository. |
-| `git status` | Show the state of the files. |
-| `git add <file>` | Stage changes for the next commit. |
-| `git commit -m "msg"` | Save the staged changes to the history. |
-| `git diff` | Show line-by-line differences before committing. |
-| `git log --oneline` | Show a compact summary of the history. |
-| `git switch -c <branch>` | Create a branch and switch to it. |
-| `git merge <branch>` | Merge a branch into the current one. |
-| `git pull` | Download and merge changes from the remote. |
-| `git push` | Upload local commits to the remote. |
-| `git restore <file>` | Discard unstaged changes in a file. |
-| `git revert <hash>` | Reverse a commit by creating a new one. |
-| `git stash` | Temporarily save uncommitted work. |
+| `git init` | Start using Git in a folder. |
+| `git clone <address>` | Download a project from GitHub. |
+| `git status` | See the state of your files. |
+| `git add <file>` | Choose which changes to save (put them in the box). |
+| `git commit -m "message"` | Save the snapshot with a note. |
+| `git diff` | See which lines you've changed. |
+| `git log --oneline` | See a short version of the history. |
+| `git switch -c <branch>` | Create a new branch and switch to it. |
+| `git merge <branch>` | Combine another branch into yours. |
+| `git pull` | Download your teammates' changes. |
+| `git push` | Upload your changes to GitHub. |
+| `git restore <file>` | Undo the changes to a file. |
+| `git revert <code>` | Cancel a commit that's already been pushed. |
+| `git stash` | Put unfinished work in a temporary drawer. |
 
 ## Final conclusion
 
-Git has become an essential tool in any technical environment, not only for programmers: also for system administrators, who version scripts and configuration files, and for documentation teams, as this very manual shows. Its initial learning curve quickly pays off in the safety, order and collaboration it brings to everyday work.
+Git is an essential tool in IT, and not only for programming: system administrators use it to keep their scripts and configuration files, and documentation teams use it to write guides like this one. The commands take a little getting used to at first, but after a few days of practice they become second nature, and the peace of mind of never losing your work is more than worth it.
 
 [Back to home :material-home:](index.md){ .md-button .md-button--primary }

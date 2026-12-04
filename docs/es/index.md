@@ -1,28 +1,32 @@
 ﻿# Guía Técnica de Git y Control de Versiones
 
-Bienvenido a la documentación oficial del proyecto técnico elaborado por **Daniel Pérez** y **Pedro Smith**.
+Bienvenido a la guía elaborada por **Daniel Pérez** y **Pedro Smith**. Está pensada para personas que **empiezan en la informática**: no hace falta saber programar ni haber usado nunca una terminal.
 
 ![Flujo de trabajo en Git](img/arquitectura.svg)
 
 ## Objetivo del proyecto
 
-Este manual recoge todo lo necesario para entender, instalar y utilizar la herramienta **Git**, el sistema de control de versiones más utilizado del mundo. Al terminar la guía serás capaz de:
+**Git** es un programa que guarda el historial de todo lo que cambias en tus archivos. Es como el botón de "deshacer" de Word, pero mucho más potente: recuerda **todas** las versiones de tu trabajo, aunque cierres el ordenador, y te deja trabajar en equipo sin que nadie borre lo que ha hecho otro.
 
-* Crear un repositorio y guardar versiones de tu trabajo.
-* Consultar el historial y recuperar versiones anteriores.
-* Trabajar con ramas para desarrollar funcionalidades en paralelo.
-* Colaborar con otras personas a través de **GitHub**.
+Al terminar esta guía sabrás:
+
+* Crear un proyecto con Git y guardar versiones de tu trabajo.
+* Ver qué cambiaste y volver a una versión anterior si te equivocas.
+* Probar ideas nuevas sin estropear lo que ya funciona (las "ramas").
+* Compartir tu trabajo con compañeros usando **GitHub**.
 
 !!! info "Sobre esta documentación"
-    Este sitio ha sido construido con **MkDocs** y el tema **Material for MkDocs**, aplicando control de versiones mediante Git y despliegue continuo en GitHub Pages por los autores.
+    Esta web está hecha con **MkDocs** (un programa que convierte textos sencillos en una página web) y guardada con **Git**, la misma herramienta que explica. Se publica gratis en **GitHub Pages**.
 
 ## Estructura de contenidos
 
-| Sección | Contenido |
+Te recomendamos leer las secciones en orden:
+
+| Sección | Qué vas a aprender |
 | :--- | :--- |
-| :material-book-open-variant: **[Introducción](introduccion.md)** | Qué es el control de versiones, qué es Git, sus tres estados y la diferencia con GitHub. |
-| :material-download: **[Instalación](instalacion.md)** | Requisitos, instalación paso a paso en Windows, Linux y macOS y configuración inicial. |
-| :material-console: **[Uso y Funcionamiento](uso.md)** | Guía completa de comandos: commits, historial, ramas, remotos, deshacer cambios y más. |
-| :material-flag-checkered: **[Conclusiones](conclusiones.md)** | Valoración técnica, beneficios para la empresa, buenas prácticas y chuleta de comandos. |
+| :material-book-open-variant: **[Introducción](introduccion.md)** | Qué es Git, para qué sirve y las palabras básicas que vas a oír. |
+| :material-download: **[Instalación](instalacion.md)** | Cómo instalar Git en tu ordenador paso a paso y dejarlo preparado. |
+| :material-console: **[Uso y Funcionamiento](uso.md)** | Los comandos del día a día explicados con ejemplos. |
+| :material-flag-checkered: **[Conclusiones](conclusiones.md)** | Consejos, buenos hábitos y una chuleta con los comandos más usados. |
 
 [Comenzar con la Introducción :material-arrow-right:](introduccion.md){ .md-button .md-button--primary }

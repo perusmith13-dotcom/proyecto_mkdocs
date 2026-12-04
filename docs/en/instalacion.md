@@ -1,40 +1,51 @@
 # Installation and Initial Setup
 
-Git is cross-platform and can be installed on Windows, Linux and macOS. Below is the installation process and the initial configuration required before you start working.
+Git works on Windows, Linux and macOS. On this page you'll install it and tell it who you are. You only need to do this **once** on each computer.
+
+!!! info "What is a terminal?"
+    Git is mostly used by typing commands in a **terminal**: a window where you type text instead of clicking. On Windows it's called **PowerShell** or **Git Bash**; on Linux and macOS, **Terminal**. You type the command, press ++enter++ and the computer runs it. Don't worry: you only need to copy the commands from this guide (each block has a button to copy it).
 
 ## System requirements
 
-| Component | Minimum requirement | Recommended | Status |
+You don't need a powerful computer. This is what you need:
+
+| What you need | Minimum | Recommended | Required? |
 | :--- | :---: | :---: | :---: |
-| **Operating system** | Windows 10 / Linux / macOS | Windows 11 or Ubuntu 24.04 | :material-check-circle: |
-| **Disk space** | 150 MB free | 500 MB free | :material-check-circle: |
-| **Terminal** | CMD / PowerShell | Windows Terminal / Git Bash | :material-check-circle: |
-| **Code editor** | Notepad | Visual Studio Code | :material-check-circle: |
-| **Remote account** | Not required for local use | GitHub account | :material-check-circle: |
+| **Operating system** | Windows 10 / Linux / macOS | Windows 11 or Ubuntu 24.04 | :material-check-circle: Yes |
+| **Free disk space** | 150 MB | 500 MB | :material-check-circle: Yes |
+| **Terminal** (command window) | PowerShell | Git Bash (comes with Git) | :material-check-circle: Yes |
+| **Text editor** | Notepad | Visual Studio Code (free) | :material-check-circle: Yes |
+| **GitHub account** | Not needed to get started | Yes, to share your work | Optional |
 
 ## Installation
 
+Choose the tab for your operating system:
+
 === ":material-microsoft-windows: Windows (winget)"
 
-    The fastest way is to use the official `winget` package manager from **PowerShell**:
+    The fastest way. Open **PowerShell** (search for it in the Start menu), paste this command and press ++enter++:
 
     ```powershell
     winget install --id Git.Git -e --source winget
     ```
 
-    When it finishes, **close and reopen the terminal** so that the `PATH` variable is reloaded.
+    When it finishes, **close PowerShell and open it again**. If you don't, the window won't know Git is installed yet.
 
 === ":material-microsoft-windows: Windows (installer)"
 
+    If you prefer the classic "next, next" method:
+
     1. Download the installer from [git-scm.com/download/win](https://git-scm.com/download/win).
-    2. Run the `Git-x.xx.x-64-bit.exe` file and follow the wizard with the options shown in the image.
+    2. Open the downloaded file (it's called something like `Git-2.47.1-64-bit.exe`) and follow the steps in the picture.
 
-    ![Git for Windows installation wizard steps](img/instalacion-windows.svg)
+    ![Steps of the Git installation wizard on Windows](img/instalacion-windows.svg)
 
-    !!! tip "Recommended options"
-        On most screens you can just click **Next**. The only options worth reviewing are the **default editor** (Visual Studio Code) and the **initial branch name** (`main`).
+    !!! tip "Which options should I choose?"
+        On almost every screen you can just press **Next**. Only pay attention to two: the **default editor** (choose Visual Studio Code if you have it) and the **initial branch name** (type `main`).
 
 === ":material-linux: Linux"
+
+    Open the Terminal and type the command for your distribution. `sudo` is used to install as administrator, so it will ask for your password:
 
     ```bash
     # Debian / Ubuntu
@@ -50,88 +61,102 @@ Git is cross-platform and can be installed on Windows, Linux and macOS. Below is
 
 === ":material-apple: macOS"
 
+    Open the Terminal and use one of these two options:
+
     ```bash
-    # With Homebrew
+    # Option 1: with Homebrew (if you have it installed)
     brew install git
 
-    # Or by installing the Xcode developer tools
+    # Option 2: with Apple's tools (a window will open to install them)
     xcode-select --install
     ```
 
 ## Verify the installation
 
-Open a terminal (Git Bash, PowerShell or your system's terminal) and run:
+Let's check that Git was installed correctly. Open a terminal and type:
 
 ```bash
 git --version
 ```
 
-If the installation is correct, the installed version is shown, for example `git version 2.47.1.windows.1`.
+If everything went well, you'll see a message with the version number, for example `git version 2.47.1.windows.1`. You now have Git!
 
-!!! failure "Error: 'git' is not recognized as a command"
-    It means Git is not in the `PATH` variable. Close and reopen the terminal; if the error persists, reinstall Git and select the option **"Git from the command line and also from 3rd-party software"**.
+!!! failure "I get the error 'git' is not recognized as a command"
+    It means the terminal can't find Git. Try this:
+
+    1. Close the terminal and open it again.
+    2. If it still fails, restart your computer.
+    3. If it still doesn't work, reinstall Git and, on the **"Adjusting your PATH"** screen, select **"Git from the command line and also from 3rd-party software"**.
 
 ## Initial setup
 
-Before your first commit you **must** set your name and email, since they are recorded in every change you make. Thanks to the `--global` option, this only needs to be done once per computer.
+Before saving your first version, Git needs to know **who you are**. Your name and email will appear on every change you save, like a signature. You only do this once: the word `--global` means "for all my projects".
+
+Copy these commands, replacing the name and email with yours:
 
 ```bash
-# Author identity (required)
+# Your name and email (required)
 git config --global user.name "Your Name"
 git config --global user.email "your-email@example.com"
 
-# Name of the main branch in new repositories
+# Call the main branch "main" (recommended)
 git config --global init.defaultBranch main
 
-# Default editor (Visual Studio Code)
+# Use Visual Studio Code to write messages (optional)
 git config --global core.editor "code --wait"
 
-# Line endings: Windows -> true | Linux/macOS -> input
+# Line endings setting: on Windows use true; on Linux or macOS use input
 git config --global core.autocrlf true
 
-# Check the configuration
+# See how everything looks
 git config --global --list
 ```
 
-The output in the terminal should look similar to this:
+At the end you should see something like this:
 
-![Initial Git setup in the terminal](img/terminal-config.svg)
+![Initial Git configuration in the terminal](img/terminal-config.svg)
 
-??? info "Configuration levels"
-    | Option | Scope | File where it is stored |
+??? info "For the curious: configuration levels"
+    Git can store its settings in three different places:
+
+    | Option | For whom | Where it's stored |
     | :--- | :--- | :--- |
     | `--system` | All users on the computer | `C:\Program Files\Git\etc\gitconfig` |
-    | `--global` | Your user | `~/.gitconfig` |
-    | `--local` | Only the current repository | `.git/config` |
+    | `--global` | Only your user (the usual one) | `~/.gitconfig` |
+    | `--local` | Only one specific project | `.git/config` inside the project |
 
-    A more specific level overrides a more general one (`local` > `global` > `system`).
+    If a setting is in several places, the most specific one wins: `local` beats `global`, and `global` beats `system`.
 
 ## Connecting Git to GitHub with SSH
 
-To push changes to GitHub without typing your password every time, using an **SSH key** is recommended:
+You only need this step if you're going to use **GitHub**. It lets GitHub recognise you without asking for your password every time.
 
-1. Generate the key (press ++enter++ to accept the default options):
+It works with a **pair of keys**: a **public** one, which is like a padlock you give to GitHub, and a **private** one, which is the key that opens that padlock and stays on your computer.
+
+1. Create the keys (when it asks you anything, press ++enter++ to accept the defaults):
 
     ```bash
     ssh-keygen -t ed25519 -C "your-email@example.com"
     ```
 
-2. Display the public key and copy it:
+2. Show the public key and copy all of it:
 
     ```bash
     cat ~/.ssh/id_ed25519.pub
     ```
 
-3. On GitHub, go to **Settings → SSH and GPG keys → New SSH key**, paste the key and save.
+3. On the GitHub website, go to **Settings → SSH and GPG keys → New SSH key**, paste the key and save.
 
-4. Test the connection:
+4. Check that it works:
 
     ```bash
     ssh -T git@github.com
     # Hi username! You've successfully authenticated...
     ```
 
+    If you see a greeting with your username, you're all set.
+
 !!! warning "Never share your private key"
-    The `id_ed25519` file (without `.pub`) is your **private** key. Only the `id_ed25519.pub` file should ever be uploaded to GitHub.
+    The `id_ed25519` file (the one that does **not** end in `.pub`) is your private key: whoever has it can pretend to be you. Only give GitHub the file that ends in `.pub`.
 
 [Next: Usage and Operation :material-arrow-right:](uso.md){ .md-button }

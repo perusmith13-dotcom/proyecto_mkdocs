@@ -2,14 +2,6 @@ site_name: Guía Técnica de Git y Control de Versiones
 site_author: Daniel Pérez y Pedro Smith
 site_description: Manual práctico de instalación, flujo de trabajo colaborativo y comandos esenciales de Git.
 
-# Mostrar DOCUMENTACION.md (de la raíz) como página de la web
-hooks:
-  - hooks/documentacion.py
-
-# Recargar la web también al editar la documentación de la raíz
-watch:
-  - DOCUMENTACION.md
-
 theme:
   name: material
   language: es

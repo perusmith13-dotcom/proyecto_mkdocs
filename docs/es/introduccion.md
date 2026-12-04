@@ -2,90 +2,103 @@
 
 ## ¿Qué es el control de versiones?
 
-Un **sistema de control de versiones** (VCS) es una herramienta que registra los cambios que se hacen sobre un conjunto de archivos a lo largo del tiempo, de forma que se pueda recuperar cualquier versión anterior, saber quién cambió qué y cuándo, y trabajar en equipo sin pisar el trabajo de los demás.
-
-Sin un sistema así, es habitual acabar con carpetas como estas:
+Imagina que estás haciendo un trabajo de clase. Cada vez que haces un cambio importante, guardas una copia nueva "por si acaso". Al final tu carpeta acaba así:
 
 ```text
-proyecto_final.zip
-proyecto_final_v2.zip
-proyecto_final_v2_BUENO.zip
-proyecto_final_v2_BUENO_ahora_si.zip
+trabajo_final.docx
+trabajo_final_v2.docx
+trabajo_final_v2_BUENO.docx
+trabajo_final_v2_BUENO_ahora_si.docx
 ```
 
-Git sustituye todo esto por **un único proyecto con un historial completo** de cambios.
+Es un lío: no sabes qué cambió en cada copia, ocupan espacio y, si trabajas con un compañero, es fácil que uno borre lo que hizo el otro.
+
+Un **sistema de control de versiones** soluciona esto. Es un programa que:
+
+* **Guarda un historial** de todos los cambios, como un álbum de fotos de tu proyecto.
+* Te deja **volver atrás** a cualquier versión anterior.
+* Apunta **quién** cambió **qué** y **cuándo**.
+* Permite que **varias personas** trabajen en lo mismo sin pisarse.
+
+Con Git tienes **una sola carpeta** y, dentro, todo el historial de cambios.
 
 ### Tipos de sistemas de control de versiones
 
-| Tipo | Cómo funciona | Ejemplos |
+No hace falta que te los aprendas; es solo para que veas dónde encaja Git:
+
+| Tipo | Cómo funciona (explicado fácil) | Ejemplos |
 | :--- | :--- | :--- |
-| **Local** | El historial se guarda solo en el ordenador del usuario. | RCS |
-| **Centralizado** (CVCS) | Un único servidor guarda el historial; los usuarios dependen de él para trabajar. | Subversion (SVN), CVS |
-| **Distribuido** (DVCS) | Cada usuario tiene una **copia completa** del repositorio con todo su historial. | **Git**, Mercurial |
+| **Local** | El historial está solo en tu ordenador. Si se rompe, lo pierdes. | RCS |
+| **Centralizado** | Hay un único ordenador "jefe" (servidor) con el historial. Si se cae, nadie puede trabajar. | Subversion (SVN), CVS |
+| **Distribuido** | **Cada persona tiene una copia completa** del historial. Si un ordenador falla, los demás siguen teniéndolo todo. | **Git**, Mercurial |
 
 ## ¿Qué es Git?
 
-**Git** es un sistema de control de versiones distribuido (DVCS) creado por **Linus Torvalds en 2005** para gestionar el desarrollo del núcleo de Linux. Permite registrar cada cambio realizado sobre los archivos de un proyecto a lo largo del tiempo, facilitando el trabajo simultáneo de varios desarrolladores sin sobrescribir su código.
+**Git** es un programa gratuito de control de versiones. Lo creó **Linus Torvalds en 2005** (el mismo creador de Linux) y hoy lo usan casi todas las empresas de informática del mundo.
 
-Sus principales características son:
+¿Por qué es tan popular?
 
-* :material-lightning-bolt: **Rápido:** casi todas las operaciones son locales, sin depender de la red.
-* :material-source-branch: **Ramas ligeras:** crear y fusionar ramas es instantáneo.
-* :material-shield-check: **Integridad:** cada versión se identifica con un *hash* SHA-1, por lo que es imposible modificar el historial sin que Git lo detecte.
-* :material-lan-disconnect: **Trabajo sin conexión:** puedes hacer *commits* y consultar el historial sin Internet.
-* :material-license: **Libre y gratuito:** distribuido bajo licencia GNU GPL v2.
+* :material-lightning-bolt: **Es rápido:** trabaja en tu propio ordenador, sin esperar a Internet.
+* :material-source-branch: **Permite probar cosas sin miedo:** puedes crear una "copia de pruebas" (rama) en un segundo.
+* :material-shield-check: **Es seguro:** Git pone a cada versión un código único, como una huella dactilar. Si alguien intentara modificar el historial a escondidas, Git lo notaría.
+* :material-lan-disconnect: **Funciona sin Internet:** puedes guardar versiones en el tren o sin wifi.
+* :material-license: **Es libre y gratuito.**
 
 ## Conceptos clave
 
-| Concepto | Significado |
+Estas son las palabras que más vas a oír. No te preocupes si no las entiendes todas ahora; las verás en práctica más adelante.
+
+| Palabra | Qué significa (con un ejemplo) |
 | :--- | :--- |
-| **Repositorio** | Carpeta del proyecto controlada por Git. Contiene la subcarpeta oculta `.git` con todo el historial. |
-| **Commit** | Instantánea (foto) del proyecto en un momento dado, con autor, fecha y mensaje. |
-| **Rama** (*branch*) | Línea independiente de desarrollo. La rama principal suele llamarse `main`. |
-| **HEAD** | Puntero que indica en qué rama y commit estás trabajando ahora mismo. |
-| **Remoto** (*remote*) | Copia del repositorio alojada en un servidor (por ejemplo, GitHub). Por defecto se llama `origin`. |
-| **Clonar** | Descargar una copia completa de un repositorio remoto. |
-| **Merge** | Fusionar los cambios de una rama en otra. |
+| **Repositorio** (o "repo") | La carpeta de tu proyecto vigilada por Git. Dentro tiene una carpeta oculta llamada `.git` donde guarda el historial. |
+| **Commit** | Una "foto" de tu proyecto en un momento concreto, con una nota que explica qué hiciste. Como un punto de guardado en un videojuego. |
+| **Rama** (*branch*) | Una copia paralela del proyecto para probar algo sin tocar la versión buena. La rama principal se llama `main`. |
+| **HEAD** | Una marca que indica "estás aquí": en qué rama y en qué foto estás trabajando ahora. |
+| **Remoto** (*remote*) | Una copia de tu repositorio guardada en Internet (por ejemplo, en GitHub). Normalmente se llama `origin`. |
+| **Clonar** | Descargarte a tu ordenador un repositorio que está en Internet. |
+| **Merge** (fusionar) | Juntar los cambios de una rama con otra. |
 
 ## Los tres estados principales de Git
 
-Para dominar Git es fundamental comprender las tres áreas por las que pasan los archivos dentro de tu equipo local:
+Esta es la idea más importante de Git. Tus cambios pasan por **tres zonas** antes de quedar guardados. Piensa en ello como **enviar un paquete**:
 
-1. **Directorio de trabajo (*Working Directory*):** Es la carpeta visible donde editas, creas o borras tus archivos.
-2. **Área de preparación (*Staging Area / Index*):** Es una zona intermedia donde seleccionas qué cambios concretos formarán parte de la siguiente instantánea.
-3. **Repositorio local (`.git`):** Es la base de datos oculta donde Git almacena de forma permanente el historial completo de confirmaciones (*commits*).
+1. **Directorio de trabajo** (*Working Directory*): es tu carpeta normal, donde escribes y editas archivos. Es como tu **mesa**, donde preparas las cosas.
+2. **Área de preparación** (*Staging Area*): es una zona intermedia donde eliges qué cambios quieres guardar. Es como **meter cosas en la caja** antes de cerrarla.
+3. **Repositorio local** (carpeta `.git`): es donde Git guarda las fotos (commits) para siempre. Es como **cerrar la caja y ponerle una etiqueta** con la fecha y una nota.
+
+¿Por qué existe la zona intermedia? Porque así puedes elegir: si has cambiado cinco archivos pero solo tres están listos, metes solo esos tres en la caja.
 
 ## Esquema del flujo de trabajo
 
-En el siguiente diagrama se ilustra el recorrido de los cambios desde el directorio local hasta el repositorio remoto en la nube:
+Este dibujo muestra el camino que siguen tus cambios, desde tu ordenador hasta Internet:
 
 ![Arquitectura y flujo de trabajo de Git](img/arquitectura.svg)
 
-El ciclo habitual es:
+El ciclo de todos los días es:
 
-1. Modificas archivos en el **directorio de trabajo**.
-2. Seleccionas los cambios que quieres guardar con `git add` (pasan al **área de preparación**).
-3. Los guardas definitivamente con `git commit` (pasan al **repositorio local**).
-4. Los compartes con tu equipo con `git push` (pasan al **repositorio remoto**).
-5. Descargas los cambios de tus compañeros con `git pull`.
+1. **Editas** tus archivos en tu carpeta (directorio de trabajo).
+2. **Eliges** qué cambios guardar con `git add` → van a la zona de preparación.
+3. **Guardas** la foto con `git commit` → queda en tu historial.
+4. **Subes** tus fotos a Internet con `git push` → tus compañeros ya pueden verlas.
+5. **Descargas** lo que han hecho tus compañeros con `git pull`.
 
 ## Ciclo de vida de un archivo
 
-Cada archivo de tu proyecto puede estar en uno de estos estados:
+Git pone una "etiqueta" a cada archivo según cómo esté:
 
 ![Ciclo de vida de un archivo en Git](img/ciclo-vida.svg)
 
-* **Sin seguimiento (*untracked*):** archivo nuevo que Git todavía no controla.
-* **Sin modificar (*unmodified*):** archivo controlado que no ha cambiado desde el último commit.
-* **Modificado (*modified*):** archivo controlado que tiene cambios sin preparar.
-* **Preparado (*staged*):** cambio marcado para incluirse en el próximo commit.
+* **Sin seguimiento** (*untracked*): un archivo nuevo que Git todavía no vigila. Git sabe que existe, pero no lo guarda.
+* **Sin modificar** (*unmodified*): un archivo que Git vigila y que no has tocado desde la última foto.
+* **Modificado** (*modified*): has cambiado el archivo, pero todavía no lo has metido en la caja.
+* **Preparado** (*staged*): el cambio ya está en la caja y saldrá en la próxima foto.
 
-??? note "Diferencia clave entre Git y GitHub"
-    * **Git** es la herramienta local que se instala en tu ordenador y gestiona el historial de versiones en la carpeta oculta `.git`.
-    * **GitHub** es la plataforma en la nube que aloja una copia remota de ese repositorio para compartirlo con compañeros, revisar cambios y publicarlo en Internet.
+??? note "¿Git y GitHub son lo mismo? No."
+    * **Git** es el **programa** que instalas en tu ordenador. Guarda el historial en tu carpeta.
+    * **GitHub** es una **página web** donde puedes subir tus repositorios para tenerlos en Internet, compartirlos y trabajar en equipo.
 
-    Existen alternativas a GitHub como **GitLab**, **Bitbucket** o **Gitea**; todas utilizan Git por debajo.
+    Una comparación: Git es como la cámara de fotos y GitHub es como un álbum en la nube donde las compartes. Hay otras webs parecidas a GitHub, como **GitLab** o **Bitbucket**, y todas usan Git.
 
-Para profundizar en la referencia técnica oficial, consulta el [libro oficial Pro Git](https://git-scm.com/book/es/v2).
+Si más adelante quieres saber más, existe un libro oficial gratuito: [Pro Git en español](https://git-scm.com/book/es/v2).
 
 [Siguiente: Instalación :material-arrow-right:](instalacion.md){ .md-button }
